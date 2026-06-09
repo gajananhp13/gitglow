@@ -45,7 +45,7 @@ const generateAboutMePrompt = ai.definePrompt({
 Combine the provided GitHub bio, main programming languages, and a summary of contribution history into a single, flowing paragraph. Highlight key skills and achievements naturally.
 
 GitHub Bio: {{{githubBio}}}
-Programming Languages: {{{programmingLanguages}}}
+Programming Languages: {{#each programmingLanguages}}{{{this}}}{{#unless @last}}, {{/unless}}{{/each}}
 Contribution History: {{{contributionHistory}}}
 
 ---
@@ -61,6 +61,9 @@ const generateAboutMeSectionFlow = ai.defineFlow(
   },
   async (input) => {
     const {output} = await generateAboutMePrompt(input);
-    return output!;
+    if (!output) {
+      throw new Error('The AI failed to generate an About Me section. Please check the inputs.');
+    }
+    return output;
   }
 );
