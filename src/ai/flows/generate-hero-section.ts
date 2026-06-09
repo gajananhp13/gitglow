@@ -39,6 +39,7 @@ const aiGeneratedHeroSectionPrompt = ai.definePrompt({
       { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
       { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_NONE' },
       { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_NONE' },
+      { category: 'HARM_CATEGORY_CIVIC_INTEGRITY', threshold: 'BLOCK_NONE' },
     ],
   },
   prompt: `You are an expert copywriter for developers. Create a headline and summary based on this profile:
@@ -74,10 +75,10 @@ const generateHeroSectionFlow = ai.defineFlow(
       if (!output) throw new Error('No output from AI');
       return output;
     } catch (error) {
-      console.error('Hero generation failed:', error);
+      console.error('Hero generation failed. Details:', JSON.stringify(error));
       return {
-        headline: `${input.name} | Full Stack Developer`,
-        summary: `Experienced software engineer dedicated to building high-performance web applications and contributing to the open-source community.`
+        headline: `${input.name} | Software Engineer`,
+        summary: `Dedicated software developer focused on building scalable applications and contributing to the open-source ecosystem.`
       };
     }
   }

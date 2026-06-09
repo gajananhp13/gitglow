@@ -27,6 +27,7 @@ const inferTechnicalSkillsPrompt = ai.definePrompt({
       { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
       { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_NONE' },
       { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_NONE' },
+      { category: 'HARM_CATEGORY_CIVIC_INTEGRITY', threshold: 'BLOCK_NONE' },
     ],
   },
   prompt: `Infer a list of top 10 technical skills based on these languages and topics:
@@ -41,7 +42,7 @@ Topics:
 - {{this}}
 {{/each}}
 
-Skills:`,
+Provide a list of skills like frameworks, libraries, and core languages.`,
 });
 
 export async function inferTechnicalSkills(input: InferTechnicalSkillsInput): Promise<InferTechnicalSkillsOutput> {
@@ -60,9 +61,10 @@ const inferTechnicalSkillsFlow = ai.defineFlow(
       if (!output) throw new Error('No output from AI');
       return output;
     } catch (error) {
-      console.error('Skills inference failed:', error);
+      console.error('Skills inference failed. Details:', JSON.stringify(error));
+      const fallback = [...Object.keys(input.languages), ...input.repositoryTopics].slice(0, 10);
       return {
-        skills: [...Object.keys(input.languages), ...input.repositoryTopics].slice(0, 10)
+        skills: fallback.length > 0 ? fallback : ['Full Stack Development', 'Software Engineering']
       };
     }
   }
