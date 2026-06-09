@@ -1,23 +1,19 @@
 'use server';
 /**
  * @fileOverview A Genkit flow for inferring technical skills from GitHub repository data.
- *
- * - inferTechnicalSkills - A function that infers technical skills based on provided GitHub data.
- * - InferTechnicalSkillsInput - The input type for the inferTechnicalSkills function.
- * - InferTechnicalSkillsOutput - The return type for the inferTechnicalSkills function.
  */
 
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 
 const InferTechnicalSkillsInputSchema = z.object({
-  languages: z.record(z.string(), z.number()).describe('An object where keys are programming language names and values are their usage percentages or bytes used across repositories.'),
-  repositoryTopics: z.array(z.string()).describe('A list of topics associated with the user\'s GitHub repositories.'),
+  languages: z.record(z.string(), z.number()).describe('Programming language usage map.'),
+  repositoryTopics: z.array(z.string()).describe('Repository topics.'),
 });
 export type InferTechnicalSkillsInput = z.infer<typeof InferTechnicalSkillsInputSchema>;
 
 const InferTechnicalSkillsOutputSchema = z.object({
-  skills: z.array(z.string()).describe('A list of inferred technical skills based on the provided GitHub data.'),
+  skills: z.array(z.string()).describe('List of inferred technical skills.'),
 });
 export type InferTechnicalSkillsOutput = z.infer<typeof InferTechnicalSkillsOutputSchema>;
 
@@ -25,11 +21,15 @@ const inferTechnicalSkillsPrompt = ai.definePrompt({
   name: 'inferTechnicalSkillsPrompt',
   input: { schema: InferTechnicalSkillsInputSchema },
   output: { schema: InferTechnicalSkillsOutputSchema },
-  prompt: `Based on the following programming languages and repository topics from a user's GitHub profile, infer a comprehensive list of their key technical skills.
-
-Consider the prominence of languages (indicated by percentage/bytes) and the relevance of repository topics to identify core competencies, frameworks, and tools.
-
-Do not include generic skills like "Git" or "GitHub" unless they are part of a specialized domain (like GitHub Actions). Focus on frameworks, libraries, and specific language ecosystems.
+  config: {
+    safetySettings: [
+      { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_NONE' },
+      { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
+      { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_NONE' },
+      { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_NONE' },
+    ],
+  },
+  prompt: `Infer a list of top 10 technical skills based on these languages and topics:
 
 Languages:
 {{#each languages}}
@@ -41,9 +41,12 @@ Topics:
 - {{this}}
 {{/each}}
 
----
-Inferred Technical Skills:`,
+Skills:`,
 });
+
+export async function inferTechnicalSkills(input: InferTechnicalSkillsInput): Promise<InferTechnicalSkillsOutput> {
+  return inferTechnicalSkillsFlow(input);
+}
 
 const inferTechnicalSkillsFlow = ai.defineFlow(
   {
@@ -54,21 +57,13 @@ const inferTechnicalSkillsFlow = ai.defineFlow(
   async (input) => {
     try {
       const { output } = await inferTechnicalSkillsPrompt(input);
-      if (!output) {
-        return {
-          skills: [...Object.keys(input.languages), ...input.repositoryTopics].slice(0, 10)
-        };
-      }
+      if (!output) throw new Error('No output from AI');
       return output;
     } catch (error) {
-      console.error('Error inferring technical skills:', error);
+      console.error('Skills inference failed:', error);
       return {
         skills: [...Object.keys(input.languages), ...input.repositoryTopics].slice(0, 10)
       };
     }
   }
 );
-
-export async function inferTechnicalSkills(input: InferTechnicalSkillsInput): Promise<InferTechnicalSkillsOutput> {
-  return inferTechnicalSkillsFlow(input);
-}

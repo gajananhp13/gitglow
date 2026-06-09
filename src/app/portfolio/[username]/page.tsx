@@ -35,12 +35,11 @@ export default async function PortfolioPage({ params }: { params: { username: st
     repositories: repos.slice(0, 10).map(r => ({
       name: r.name,
       description: r.description,
-      topics: r.topics,
-      languages: {} // Byte counts not fully available from list API, but name/desc helps AI
+      topics: r.topics
     }))
   });
 
-  const aboutText = await generateAboutMeSection({
+  const aboutData = await generateAboutMeSection({
     githubBio: profile.bio || "",
     programmingLanguages: languages.slice(0, 5).map(l => l.name),
     contributionHistory: `Has ${profile.public_repos} public repos and ${profile.followers} followers. Most active in ${languages[0]?.name || 'unknown'}.`
@@ -180,7 +179,7 @@ export default async function PortfolioPage({ params }: { params: { username: st
           <div className="space-y-6">
             <h3 className="text-3xl font-headline font-bold">Personal Narrative</h3>
             <div className="prose prose-invert prose-lg max-w-none text-muted-foreground leading-relaxed font-body">
-              {aboutText}
+              {aboutData.aboutMe}
             </div>
             <div className="flex gap-4 pt-4 font-code text-sm">
               <div className="flex items-center gap-2">

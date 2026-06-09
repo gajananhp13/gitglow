@@ -1,10 +1,6 @@
 'use server';
 /**
- * @fileOverview This file defines a Genkit flow to generate a compelling developer headline and a concise professional summary for a user's portfolio hero section.
- *
- * - generateHeroSection - A function that handles the AI generation process for the hero section.
- * - AiGeneratedHeroSectionInput - The input type for the generateHeroSection function.
- * - AiGeneratedHeroSectionOutput - The return type for the generateHeroSection function.
+ * @fileOverview This file defines a Genkit flow to generate a compelling developer headline and a professional summary.
  */
 
 import {ai} from '@/ai/genkit';
@@ -14,23 +10,22 @@ const RepositorySchema = z.object({
   name: z.string().describe('The name of the repository.'),
   description: z.string().nullable().describe('A brief description of the repository.'),
   topics: z.array(z.string()).describe('List of topics associated with the repository.'),
-  languages: z.record(z.number()).describe('Languages used in the repository with byte counts.'),
 });
 
 const AiGeneratedHeroSectionInputSchema = z.object({
-  name: z.string().describe("The user's full name from GitHub."),
-  bio: z.string().nullable().describe("The user's GitHub bio."),
-  company: z.string().nullable().describe("The user's GitHub company."),
-  location: z.string().nullable().describe("The user's GitHub location."),
-  website: z.string().nullable().describe("The user's personal website URL."),
-  email: z.string().nullable().describe("The user's public email address."),
-  repositories: z.array(RepositorySchema).describe("A list of the user's public repositories, including their names, descriptions, and topics."),
+  name: z.string().describe("The user's full name."),
+  bio: z.string().nullable().describe("The user's bio."),
+  company: z.string().nullable().describe("The user's company."),
+  location: z.string().nullable().describe("The user's location."),
+  website: z.string().nullable().describe("The user's website URL."),
+  email: z.string().nullable().describe("The user's email address."),
+  repositories: z.array(RepositorySchema).describe("List of public repositories."),
 });
 export type AiGeneratedHeroSectionInput = z.infer<typeof AiGeneratedHeroSectionInputSchema>;
 
 const AiGeneratedHeroSectionOutputSchema = z.object({
   headline: z.string().describe('A compelling, concise developer headline.'),
-  summary: z.string().describe('A concise, professional summary highlighting skills. Max 3-4 sentences.'),
+  summary: z.string().describe('A concise, professional summary highlighting skills. Max 3 sentences.'),
 });
 export type AiGeneratedHeroSectionOutput = z.infer<typeof AiGeneratedHeroSectionOutputSchema>;
 
@@ -38,10 +33,15 @@ const aiGeneratedHeroSectionPrompt = ai.definePrompt({
   name: 'aiGeneratedHeroSectionPrompt',
   input: {schema: AiGeneratedHeroSectionInputSchema},
   output: {schema: AiGeneratedHeroSectionOutputSchema},
-  prompt: `You are an expert copywriter specializing in creating compelling personal branding for developers.
-
----
-GitHub Profile Information:
+  config: {
+    safetySettings: [
+      { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_NONE' },
+      { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
+      { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_NONE' },
+      { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_NONE' },
+    ],
+  },
+  prompt: `You are an expert copywriter for developers. Create a headline and summary based on this profile:
 
 Name: {{{name}}}
 {{#if bio}}Bio: {{{bio}}}{{/if}}
@@ -50,16 +50,17 @@ Name: {{{name}}}
 {{#if website}}Website: {{{website}}}{{/if}}
 {{#if email}}Email: {{{email}}}{{/if}}
 
-Key Public Repositories:
+Key Repositories:
 {{#each repositories}}
-- Name: {{{name}}}
-{{#if description}}  Description: {{{description}}}{{/if}}
-{{#if topics}}  Topics: {{#each topics}}{{{this}}}{{#unless @last}}, {{/unless}}{{/each}}{{/if}}
+- {{{name}}}: {{{description}}}
 {{/each}}
 
----
-Generate a developer headline and summary.`,
+Return a JSON object with a 'headline' and a 'summary'.`,
 });
+
+export async function generateHeroSection(input: AiGeneratedHeroSectionInput): Promise<AiGeneratedHeroSectionOutput> {
+  return aiGeneratedHeroSectionFlow(input);
+}
 
 const aiGeneratedHeroSectionFlow = ai.defineFlow(
   {
@@ -70,23 +71,14 @@ const aiGeneratedHeroSectionFlow = ai.defineFlow(
   async (input) => {
     try {
       const {output} = await aiGeneratedHeroSectionPrompt(input);
-      if (!output) {
-        return {
-          headline: `${input.name} | Software Engineer`,
-          summary: `Highly motivated developer specializing in building modern web applications. Passionate about open source and continuous learning.`
-        };
-      }
+      if (!output) throw new Error('No output from AI');
       return output;
     } catch (error) {
-      console.error('Error generating Hero section:', error);
+      console.error('Hero generation failed:', error);
       return {
-        headline: `${input.name} | Software Engineer`,
-        summary: `Highly motivated developer specializing in building modern web applications. Passionate about open source and continuous learning.`
+        headline: `${input.name} | Full Stack Developer`,
+        summary: `Experienced software engineer dedicated to building high-performance web applications and contributing to the open-source community.`
       };
     }
   }
 );
-
-export async function generateHeroSection(input: AiGeneratedHeroSectionInput): Promise<AiGeneratedHeroSectionOutput> {
-  return aiGeneratedHeroSectionFlow(input);
-}
