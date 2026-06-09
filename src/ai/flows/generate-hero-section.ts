@@ -79,7 +79,10 @@ const aiGeneratedHeroSectionFlow = ai.defineFlow(
   async (input) => {
     const {output} = await aiGeneratedHeroSectionPrompt(input);
     if (!output) {
-      throw new Error('Failed to generate hero section content.');
+      return {
+        headline: `${input.name} | Software Engineer`,
+        summary: `Highly motivated developer specializing in building modern web applications. Passionate about open source and continuous learning.`
+      };
     }
     return output;
   }

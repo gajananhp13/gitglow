@@ -62,7 +62,7 @@ const generateAboutMeSectionFlow = ai.defineFlow(
   async (input) => {
     const {output} = await generateAboutMePrompt(input);
     if (!output) {
-      throw new Error('The AI failed to generate an About Me section. Please check the inputs.');
+      return `Experienced developer with expertise in ${input.programmingLanguages.join(', ')}. Active contributor with a background in building impactful projects as seen on my GitHub profile: ${input.githubBio}`;
     }
     return output;
   }

@@ -58,7 +58,9 @@ const inferTechnicalSkillsFlow = ai.defineFlow(
   async (input) => {
     const { output } = await prompt(input);
     if (!output) {
-      throw new Error('Failed to infer technical skills.');
+      return {
+        skills: [...Object.keys(input.languages), ...input.repositoryTopics].slice(0, 10)
+      };
     }
     return output;
   }
