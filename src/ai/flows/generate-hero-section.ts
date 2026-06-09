@@ -55,7 +55,7 @@ Name: {{{name}}}
 {{#if bio}}Bio: {{{bio}}}{{/if}}
 {{#if company}}Company: {{{company}}}{{/if}}
 {{#if location}}Location: {{{location}}}{{/if}}
-{{#if website}}Website: {{{website}}}{{/if}}}
+{{#if website}}Website: {{{website}}}{{/if}}
 {{#if email}}Email: {{{email}}}{{/if}}
 
 Key Public Repositories (infer technologies, skills, and focus areas from descriptions and topics):
