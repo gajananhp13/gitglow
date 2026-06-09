@@ -33,4 +33,33 @@ const prompt = ai.definePrompt({
 
 Consider the prominence of languages (indicated by percentage/bytes) and the relevance of repository topics to identify core competencies, frameworks, and tools.
 
-Do not include generic skills like 
+Do not include generic skills like "Git" or "GitHub" unless they are part of a specialized domain (like GitHub Actions). Focus on frameworks, libraries, and specific language ecosystems.
+
+Languages:
+{{#each languages}}
+- {{@key}}: {{this}}
+{{/each}}
+
+Topics:
+{{#each repositoryTopics}}
+- {{this}}
+{{/each}}
+
+---
+Inferred Technical Skills:`,
+});
+
+const inferTechnicalSkillsFlow = ai.defineFlow(
+  {
+    name: 'inferTechnicalSkillsFlow',
+    inputSchema: InferTechnicalSkillsInputSchema,
+    outputSchema: InferTechnicalSkillsOutputSchema,
+  },
+  async (input) => {
+    const { output } = await prompt(input);
+    if (!output) {
+      throw new Error('Failed to infer technical skills.');
+    }
+    return output;
+  }
+);
