@@ -58,7 +58,7 @@ const generateAboutMeSectionFlow = ai.defineFlow(
       }
       return output;
     } catch (error) {
-      // Return fallback to prevent UI crash
+      console.error('Error generating About Me section:', error);
       return `Experienced developer with expertise in ${input.programmingLanguages.join(', ')}. Passionate about building high-quality software and contributing to the open-source community.`;
     }
   }
