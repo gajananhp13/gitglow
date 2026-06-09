@@ -59,12 +59,12 @@ Return a JSON object with a 'headline' and a 'summary'.`,
 });
 
 export async function generateHeroSection(input: AiGeneratedHeroSectionInput): Promise<AiGeneratedHeroSectionOutput> {
-  return aiGeneratedHeroSectionFlow(input);
+  return generateHeroSectionFlow(input);
 }
 
-const aiGeneratedHeroSectionFlow = ai.defineFlow(
+const generateHeroSectionFlow = ai.defineFlow(
   {
-    name: 'aiGeneratedHeroSectionFlow',
+    name: 'generateHeroSectionFlow',
     inputSchema: AiGeneratedHeroSectionInputSchema,
     outputSchema: AiGeneratedHeroSectionOutputSchema,
   },
