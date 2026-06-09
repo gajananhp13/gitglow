@@ -21,11 +21,7 @@ const InferTechnicalSkillsOutputSchema = z.object({
 });
 export type InferTechnicalSkillsOutput = z.infer<typeof InferTechnicalSkillsOutputSchema>;
 
-export async function inferTechnicalSkills(input: InferTechnicalSkillsInput): Promise<InferTechnicalSkillsOutput> {
-  return inferTechnicalSkillsFlow(input);
-}
-
-const prompt = ai.definePrompt({
+const inferTechnicalSkillsPrompt = ai.definePrompt({
   name: 'inferTechnicalSkillsPrompt',
   input: { schema: InferTechnicalSkillsInputSchema },
   output: { schema: InferTechnicalSkillsOutputSchema },
@@ -57,7 +53,7 @@ const inferTechnicalSkillsFlow = ai.defineFlow(
   },
   async (input) => {
     try {
-      const { output } = await prompt(input);
+      const { output } = await inferTechnicalSkillsPrompt(input);
       if (!output) {
         return {
           skills: [...Object.keys(input.languages), ...input.repositoryTopics].slice(0, 10)
@@ -72,3 +68,7 @@ const inferTechnicalSkillsFlow = ai.defineFlow(
     }
   }
 );
+
+export async function inferTechnicalSkills(input: InferTechnicalSkillsInput): Promise<InferTechnicalSkillsOutput> {
+  return inferTechnicalSkillsFlow(input);
+}

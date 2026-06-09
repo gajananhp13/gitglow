@@ -10,7 +10,6 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-// 1. Define Input Schema
 const RepositorySchema = z.object({
   name: z.string().describe('The name of the repository.'),
   description: z.string().nullable().describe('A brief description of the repository.'),
@@ -25,28 +24,21 @@ const AiGeneratedHeroSectionInputSchema = z.object({
   location: z.string().nullable().describe("The user's GitHub location."),
   website: z.string().nullable().describe("The user's personal website URL."),
   email: z.string().nullable().describe("The user's public email address."),
-  repositories: z.array(RepositorySchema).describe("A list of the user's public repositories, including their names, descriptions, and topics. The AI should infer technologies from these."),
+  repositories: z.array(RepositorySchema).describe("A list of the user's public repositories, including their names, descriptions, and topics."),
 });
 export type AiGeneratedHeroSectionInput = z.infer<typeof AiGeneratedHeroSectionInputSchema>;
 
-// 2. Define Output Schema
 const AiGeneratedHeroSectionOutputSchema = z.object({
-  headline: z.string().describe('A compelling, concise developer headline (e.g., "Full-Stack Engineer | AI Enthusiast | Open Source Contributor").'),
-  summary: z.string().describe('A concise, professional summary highlighting skills, experience, and passion, suitable for a portfolio hero section. Max 3-4 sentences.'),
+  headline: z.string().describe('A compelling, concise developer headline.'),
+  summary: z.string().describe('A concise, professional summary highlighting skills. Max 3-4 sentences.'),
 });
 export type AiGeneratedHeroSectionOutput = z.infer<typeof AiGeneratedHeroSectionOutputSchema>;
 
-// 3. Define the Prompt
 const aiGeneratedHeroSectionPrompt = ai.definePrompt({
   name: 'aiGeneratedHeroSectionPrompt',
   input: {schema: AiGeneratedHeroSectionInputSchema},
   output: {schema: AiGeneratedHeroSectionOutputSchema},
-  prompt: `You are an expert copywriter specializing in creating compelling personal branding for developers. Your task is to craft a developer headline and a professional summary for a portfolio website, based on the provided GitHub profile information.
-
-The headline should be concise, impactful, and highlight the developer's core expertise and passions.
-The summary should be professional, articulate their key skills, experience, and what they are passionate about. It should be no more than 3-4 sentences.
-
-Focus on creating a strong first impression that captures attention.
+  prompt: `You are an expert copywriter specializing in creating compelling personal branding for developers.
 
 ---
 GitHub Profile Information:
@@ -58,7 +50,7 @@ Name: {{{name}}}
 {{#if website}}Website: {{{website}}}{{/if}}
 {{#if email}}Email: {{{email}}}{{/if}}
 
-Key Public Repositories (infer technologies, skills, and focus areas from descriptions and topics):
+Key Public Repositories:
 {{#each repositories}}
 - Name: {{{name}}}
 {{#if description}}  Description: {{{description}}}{{/if}}
@@ -66,10 +58,9 @@ Key Public Repositories (infer technologies, skills, and focus areas from descri
 {{/each}}
 
 ---
-Based on the above information, generate the developer headline and professional summary following the specified output format.`,
+Generate a developer headline and summary.`,
 });
 
-// 4. Define the Flow
 const aiGeneratedHeroSectionFlow = ai.defineFlow(
   {
     name: 'aiGeneratedHeroSectionFlow',
@@ -96,7 +87,6 @@ const aiGeneratedHeroSectionFlow = ai.defineFlow(
   }
 );
 
-// 5. Export the wrapper function
 export async function generateHeroSection(input: AiGeneratedHeroSectionInput): Promise<AiGeneratedHeroSectionOutput> {
   return aiGeneratedHeroSectionFlow(input);
 }
