@@ -77,14 +77,22 @@ const aiGeneratedHeroSectionFlow = ai.defineFlow(
     outputSchema: AiGeneratedHeroSectionOutputSchema,
   },
   async (input) => {
-    const {output} = await aiGeneratedHeroSectionPrompt(input);
-    if (!output) {
+    try {
+      const {output} = await aiGeneratedHeroSectionPrompt(input);
+      if (!output) {
+        return {
+          headline: `${input.name} | Software Engineer`,
+          summary: `Highly motivated developer specializing in building modern web applications. Passionate about open source and continuous learning.`
+        };
+      }
+      return output;
+    } catch (error) {
+      console.error('Error generating Hero section:', error);
       return {
         headline: `${input.name} | Software Engineer`,
         summary: `Highly motivated developer specializing in building modern web applications. Passionate about open source and continuous learning.`
       };
     }
-    return output;
   }
 );
 

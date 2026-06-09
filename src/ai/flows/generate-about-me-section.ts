@@ -60,10 +60,15 @@ const generateAboutMeSectionFlow = ai.defineFlow(
     outputSchema: GenerateAboutMeSectionOutputSchema,
   },
   async (input) => {
-    const {output} = await generateAboutMePrompt(input);
-    if (!output) {
-      return `Experienced developer with expertise in ${input.programmingLanguages.join(', ')}. Active contributor with a background in building impactful projects as seen on my GitHub profile: ${input.githubBio}`;
+    try {
+      const {output} = await generateAboutMePrompt(input);
+      if (!output) {
+        return `Experienced developer with expertise in ${input.programmingLanguages.join(', ')}. Active contributor with a background in building impactful projects as seen on my GitHub profile: ${input.githubBio}`;
+      }
+      return output;
+    } catch (error) {
+      console.error('Error generating About Me section:', error);
+      return `Experienced developer with expertise in ${input.programmingLanguages.join(', ')}. Passionate about building high-quality software and contributing to the open-source community.`;
     }
-    return output;
   }
 );
