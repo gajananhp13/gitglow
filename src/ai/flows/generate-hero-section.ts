@@ -74,11 +74,11 @@ const generateHeroSectionFlow = ai.defineFlow(
       const {output} = await aiGeneratedHeroSectionPrompt(input);
       if (!output) throw new Error('No output from AI');
       return output;
-    } catch (error) {
-      console.error('Hero generation failed. Details:', JSON.stringify(error));
+    } catch (error: any) {
+      console.error('Hero generation failed:', error?.message || 'Unknown error');
       return {
         headline: `${input.name} | Software Engineer`,
-        summary: `Dedicated software developer focused on building scalable applications and contributing to the open-source ecosystem.`
+        summary: `Passionate developer committed to building scalable applications and contributing to the global developer community.`
       };
     }
   }

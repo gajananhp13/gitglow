@@ -37,7 +37,7 @@ Bio: {{{githubBio}}}
 Languages: {{#each programmingLanguages}}{{{this}}}{{#unless @last}}, {{/unless}}{{/each}}
 Contributions: {{{contributionHistory}}}
 
-Narrative:`,
+Return a JSON object with an 'aboutMe' field containing the narrative.`,
 });
 
 export async function generateAboutMeSection(input: GenerateAboutMeSectionInput): Promise<GenerateAboutMeSectionOutput> {
@@ -55,10 +55,10 @@ const generateAboutMeSectionFlow = ai.defineFlow(
       const {output} = await generateAboutMePrompt(input);
       if (!output) throw new Error('No output from AI');
       return output;
-    } catch (error) {
-      console.error('About Me generation failed. Details:', JSON.stringify(error));
+    } catch (error: any) {
+      console.error('About Me generation failed:', error?.message || 'Unknown error');
       return {
-        aboutMe: `I am a developer with a focus on ${input.programmingLanguages.join(', ')}. I'm passionate about writing clean, efficient code and building tools that help others.`
+        aboutMe: `I am a dedicated developer with a strong foundation in ${input.programmingLanguages.join(', ')}. I focus on writing clean, efficient code and building projects that deliver real value to users.`
       };
     }
   }
