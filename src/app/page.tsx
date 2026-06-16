@@ -95,17 +95,6 @@ export default function Home() {
             <p className="text-sm mt-1">Bento & Masonry</p>
           </div>
         </div>
-
-        <div className="pt-20 opacity-40 animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
-          <p className="text-xs font-code uppercase tracking-[0.3em] mb-8">Trusted by contributors at</p>
-          <div className="flex flex-wrap justify-center gap-x-12 gap-y-8 grayscale">
-            <div className="flex items-center gap-2 font-bold text-xl"><Github size={24}/> GitHub</div>
-            <div className="font-bold text-xl">Microsoft</div>
-            <div className="font-bold text-xl">Vercel</div>
-            <div className="font-bold text-xl">Supabase</div>
-            <div className="font-bold text-xl">Meta</div>
-          </div>
-        </div>
       </main>
 
       <footer className="max-w-7xl mx-auto px-6 py-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 opacity-60">
