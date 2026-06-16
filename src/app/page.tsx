@@ -38,7 +38,6 @@ export default function Home() {
           <a href="#" className="hover:text-primary transition-colors">Showcase</a>
           <a href="#" className="hover:text-primary transition-colors">Templates</a>
           <a href="#" className="hover:text-primary transition-colors">Enterprise</a>
-          <Button variant="outline" className="rounded-full border-white/10 bg-white/5">Sign In</Button>
         </div>
       </header>
 
