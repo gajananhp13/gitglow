@@ -1,6 +1,6 @@
-# GitFolio Pro 🚀
+# GitGlow 🚀
 
-GitFolio Pro is an AI-powered developer portfolio generator that transforms your raw GitHub data into a stunning, professional website in seconds. By analyzing your repositories, contribution history, and technology preferences, our AI engine crafts a personalized professional narrative tailored specifically to your unique developer journey.
+GitGlow is an AI-powered developer portfolio generator that transforms your raw GitHub data into a stunning, professional website in seconds. By analyzing your repositories, contribution history, and technology preferences, our AI engine crafts a personalized professional narrative tailored specifically to your unique developer journey.
 
 ## ✨ Key Features
 

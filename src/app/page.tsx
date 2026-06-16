@@ -32,7 +32,7 @@ export default function Home() {
       <header className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
         <div className="font-headline font-bold text-2xl tracking-tighter flex items-center gap-2">
           <Github className="h-6 w-6 text-primary" />
-          GitFolio <span className="text-accent">Pro</span>
+          Git<span className="text-accent">Glow</span>
         </div>
         <div className="hidden md:flex gap-8 items-center font-medium text-sm">
           <a href="#" className="hover:text-primary transition-colors">Showcase</a>
@@ -110,7 +110,7 @@ export default function Home() {
       </main>
 
       <footer className="max-w-7xl mx-auto px-6 py-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 opacity-60">
-        <p className="text-sm font-body">© 2024 GitFolio Pro Engine. All rights reserved.</p>
+        <p className="text-sm font-body">© 2024 GitGlow Engine. All rights reserved.</p>
         <div className="flex gap-8 text-xs font-code uppercase tracking-widest">
           <a href="#" className="hover:text-primary transition-colors">Privacy</a>
           <a href="#" className="hover:text-primary transition-colors">Twitter</a>

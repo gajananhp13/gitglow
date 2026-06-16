@@ -57,7 +57,7 @@ export default async function PortfolioPage({ params }: { params: { username: st
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           <Link href="/" className="font-headline font-bold text-xl tracking-tighter flex items-center gap-2">
             <Github className="h-6 w-6 text-primary" />
-            GitFolio <span className="text-accent">Pro</span>
+            Git<span className="text-accent">Glow</span>
           </Link>
           <div className="hidden md:flex items-center gap-8">
             <a href="#about" className="text-sm font-medium hover:text-primary transition-colors">About</a>
@@ -252,7 +252,7 @@ export default async function PortfolioPage({ params }: { params: { username: st
       <footer className="border-t border-border/50 py-12">
         <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
           <p className="text-sm text-muted-foreground font-body">
-            Generated with <span className="text-primary font-bold">GitFolio Pro</span> AI Engine.
+            Generated with <span className="text-primary font-bold">GitGlow</span> AI Engine.
           </p>
           <div className="flex gap-8 text-xs font-code uppercase tracking-widest">
             <a href="#" className="hover:text-primary transition-colors">Privacy</a>

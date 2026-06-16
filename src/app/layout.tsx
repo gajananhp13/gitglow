@@ -2,7 +2,7 @@ import type {Metadata} from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'GitFolio Pro | Professional GitHub Portfolio Generator',
+  title: 'GitGlow | Professional GitHub Portfolio Generator',
   description: 'Instantly generate a beautiful, AI-powered developer portfolio from your GitHub profile.',
 };
 
